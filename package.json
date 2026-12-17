@@ -1,0 +1,1 @@
+{"name": "rustam-bot", "type": "module", "scripts": {"start": "node server.js"}, "engines": {"node": ">=18"}}
