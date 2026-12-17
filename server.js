@@ -21,3 +21,4 @@ const server = http.createServer((req, res) => {
   res.writeHead(404); res.end();
 });
 server.listen(PORT, () => console.log(`listening on ${PORT}`));
+fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/setWebhook?url=https://rustam-bot.onrender.com/telegram`).then(r=>r.text()).then(t=>console.log('webhook',t));
