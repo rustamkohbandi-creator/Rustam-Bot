@@ -23,7 +23,8 @@ async function sendWhatsApp(to, body) {
 }
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
-  if (url.pathname === '/') { res.end('Rustam Bot is running'); return; }
+  if (url.pathname === '/') { res.end('Rustam Bot is running'); return; }if (url.pathname === '/privacy') { res.end('Privacy Policy: Rustam Bot only uses WhatsApp messages to reply to you. Messages are not sold or shared.'); return; }
+
   if (url.pathname !== '/webhook') { res.writeHead(404); res.end(); return; }
   if (req.method === 'GET') {
     if (url.searchParams.get('hub.mode') === 'subscribe' && url.searchParams.get('hub.verify_token') === VERIFY_TOKEN) res.end(url.searchParams.get('hub.challenge'));
