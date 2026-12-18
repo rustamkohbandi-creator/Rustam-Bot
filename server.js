@@ -1,5 +1,6 @@
 import http from 'node:http';
-const { PORT = 3000, AI_API_KEY } = process.env; const TELEGRAM_TOKEN = (process.env.TELEGRAM_TOKEN || '').replace(/\s/g, '');
+const { PORT = 3000, AI_API_KEY } = process.env; const TELEGRAM_TOKEN = ((process.env.TELEGRAM_TOKEN || '').replace(/\s/g,'').match(/\d{6,}:[A-Za-z0-9_-]+/) || [''])[0];
+
 
 async function aiReply(text) {
   if (!AI_API_KEY) return 'سلام! پیام رسید.';
