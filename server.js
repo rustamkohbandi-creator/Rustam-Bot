@@ -4,7 +4,7 @@ const TELEGRAM_TOKEN = ((process.env.TELEGRAM_TOKEN || '').replace(/\s/g,'').mat
 const AI_API_KEY = ((process.env.AI_API_KEY || '').replace(/\s/g,'').match(/AIza[A-Za-z0-9_-]+/) || [process.env.AI_API_KEY || ''])[0];
 async function aiReply(text) {
   if (!AI_API_KEY) return 'سلام! پیام رسید.';
-  for (const model of ['gemini-2.5-flash','gemini-2.0-flash','gemini-1.5-flash']) {
+  for (const model of ['gemini-3.5-flash-lite','gemini-3.8-flash']) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${AI_API_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: 'Reply in the same language as the user (Persian or English). Short and clear. If unsure, say so.' }] }, contents: [{ parts: [{ text }] }] }) });
       const j = await r.json();
